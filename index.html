@@ -4,105 +4,85 @@
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.0.0/dist/aframe-extras.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <script src="./lazy-ar-model.js"></script>
+    <script src="./ar-tracking-loader.js"></script>
   </head>
 
   <body>
-    <a-scene mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/targets_AM.mind;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-      <a-assets>
-	<a-asset-item id="fullcharacters" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-GA-deployment@gh-pages/characters-complete1.glb"></a-asset-item>
-	<a-asset-item id="fullcharacters2" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-GA-deployment@gh-pages/characters-complete2.glb"></a-asset-item>
-	<a-asset-item id="macaw1" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/macaw1.glb"></a-asset-item>
-	<a-asset-item id="macaw2" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/macaw2.glb"></a-asset-item>
-	<a-asset-item id="macaw3" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/macaw3.glb"></a-asset-item>
-	<a-asset-item id="macaw4" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/macaw4.glb"></a-asset-item>
-	<a-asset-item id="macaw5" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/macaw5.glb"></a-asset-item>
-	<a-asset-item id="macaw6" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/macaw6.glb"></a-asset-item>
-	<a-asset-item id="jaguar1" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar1.glb"></a-asset-item>
-	<a-asset-item id="jaguar2" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar2.glb"></a-asset-item>
-	<a-asset-item id="jaguar3" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar3.glb"></a-asset-item>
-	<a-asset-item id="jaguar4" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar4.glb"></a-asset-item>
-	<a-asset-item id="jaguar5" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar5.glb"></a-asset-item>
-	<a-asset-item id="jaguar6" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar6.glb"></a-asset-item>
-	<a-asset-item id="jaguar7" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/jaguar7.glb"></a-asset-item>
-	<a-asset-item id="dolphin1" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin1.glb"></a-asset-item>
-	<a-asset-item id="dolphin2" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin2.glb"></a-asset-item>
-	<a-asset-item id="dolphin3" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin3.glb"></a-asset-item>
-	<a-asset-item id="dolphin4" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin4.glb"></a-asset-item>
-	<a-asset-item id="dolphin5" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin5.glb"></a-asset-item>
-	<a-asset-item id="dolphin6" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin6.glb"></a-asset-item>
-	<a-asset-item id="dolphin7" src="https://cdn.jsdelivr.net/gh/SDynamicsResearchLab/ar-book-AM@gh-pages/dolphin7.glb"></a-asset-item>  
-      </a-assets>
+    <div id="ar-loading-status" role="status" aria-live="polite" hidden
+         style="position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(0,0,0,.8);color:white;padding:.6rem 1rem;border-radius:.5rem;font:16px system-ui;text-align:center;max-width:90vw"></div>
+    <a-scene mindar-image="imageTargetSrc: ./targets_AM.mind; autoStart: false;" ar-tracking-loader gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.6/" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
 
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
       <a-entity mindar-image-target="targetIndex: 0">
-	<a-gltf-model rotation="0 180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#fullcharacters" animation-mixer>
+	<a-entity rotation="0 180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: https://tamayovegas.github.io/ar-book-GA-deployment/optimized-v1/characters-complete1.glb; fallback: https://tamayovegas.github.io/ar-book-GA-deployment/characters-complete1.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 1">
-	<a-gltf-model rotation="0 180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#fullcharacters2" animation-mixer>
+	<a-entity rotation="0 180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: https://tamayovegas.github.io/ar-book-GA-deployment/optimized-v1/characters-complete2.glb; fallback: https://tamayovegas.github.io/ar-book-GA-deployment/characters-complete2.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 2">
-	<a-gltf-model rotation="0 180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#fullcharacters2" animation-mixer>
+	<a-entity rotation="0 180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: https://tamayovegas.github.io/ar-book-GA-deployment/optimized-v1/characters-complete2.glb; fallback: https://tamayovegas.github.io/ar-book-GA-deployment/characters-complete2.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 3">
-	<a-gltf-model rotation="0 -1800 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#macaw1" animation-mixer>
+	<a-entity rotation="0 -1800 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/macaw1.glb; fallback: ./macaw1.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 4">
-	<a-gltf-model rotation="0 -180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#macaw2" animation-mixer>
+	<a-entity rotation="0 -180 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/macaw2.glb; fallback: ./macaw2.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 5">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#macaw3" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/macaw3.glb; fallback: ./macaw3.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 6">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#macaw4" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/macaw4.glb; fallback: ./macaw4.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 7">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#macaw5" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/macaw5.glb; fallback: ./macaw5.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 8">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#macaw6" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/macaw6.glb; fallback: ./macaw6.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 9">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar1" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar1.glb; fallback: ./jaguar1.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 10">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar2" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar2.glb; fallback: ./jaguar2.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 11">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar3" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar3.glb; fallback: ./jaguar3.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 12">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar4" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar4.glb; fallback: ./jaguar4.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 13">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar5" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar5.glb; fallback: ./jaguar5.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 14">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar6" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar6.glb; fallback: ./jaguar6.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 15">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#jaguar7" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/jaguar7.glb; fallback: ./jaguar7.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 16">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin1" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin1.glb; fallback: ./dolphin1.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 17">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin2" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin2.glb; fallback: ./dolphin2.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 18">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin3" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin3.glb; fallback: ./dolphin3.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 19">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin4" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin4.glb; fallback: ./dolphin4.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 20">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin5" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin5.glb; fallback: ./dolphin5.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 21">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin6" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin6.glb; fallback: ./dolphin6.glb" animation-mixer></a-entity>
       </a-entity>
       <a-entity mindar-image-target="targetIndex: 22">
-	<a-gltf-model rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" src="#dolphin7" animation-mixer>
+	<a-entity rotation="0 0 0 " position="0 -0.25 0" scale="0.05 0.05 0.05" lazy-ar-model="src: ./optimized-v1/dolphin7.glb; fallback: ./dolphin7.glb" animation-mixer></a-entity>
       </a-entity>
     </a-scene>
   </body>
