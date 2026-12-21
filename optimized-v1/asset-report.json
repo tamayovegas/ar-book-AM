@@ -1,0 +1,233 @@
+{
+  "models": [
+    {
+      "name": "dolphin1.glb",
+      "original": 6516624,
+      "optimized": 785228,
+      "cold_bytes": 3118126,
+      "animations": 0
+    },
+    {
+      "name": "dolphin2.glb",
+      "original": 6516716,
+      "optimized": 785324,
+      "cold_bytes": 3118222,
+      "animations": 0
+    },
+    {
+      "name": "dolphin3.glb",
+      "original": 6516780,
+      "optimized": 785392,
+      "cold_bytes": 3118290,
+      "animations": 0
+    },
+    {
+      "name": "dolphin4.glb",
+      "original": 6517504,
+      "optimized": 786112,
+      "cold_bytes": 3119010,
+      "animations": 0
+    },
+    {
+      "name": "dolphin5.glb",
+      "original": 6517944,
+      "optimized": 786556,
+      "cold_bytes": 3119454,
+      "animations": 0
+    },
+    {
+      "name": "dolphin6.glb",
+      "original": 6529656,
+      "optimized": 792236,
+      "cold_bytes": 3109865,
+      "animations": 0
+    },
+    {
+      "name": "dolphin7.glb",
+      "original": 6043036,
+      "optimized": 708828,
+      "cold_bytes": 2908641,
+      "animations": 0
+    },
+    {
+      "name": "jaguar1.glb",
+      "original": 8266512,
+      "optimized": 865008,
+      "cold_bytes": 4153372,
+      "animations": 0
+    },
+    {
+      "name": "jaguar2.glb",
+      "original": 8269920,
+      "optimized": 868424,
+      "cold_bytes": 4156788,
+      "animations": 0
+    },
+    {
+      "name": "jaguar3.glb",
+      "original": 8266320,
+      "optimized": 864824,
+      "cold_bytes": 4153188,
+      "animations": 0
+    },
+    {
+      "name": "jaguar4.glb",
+      "original": 8268168,
+      "optimized": 866676,
+      "cold_bytes": 4155040,
+      "animations": 0
+    },
+    {
+      "name": "jaguar5.glb",
+      "original": 8265512,
+      "optimized": 864012,
+      "cold_bytes": 4152376,
+      "animations": 0
+    },
+    {
+      "name": "jaguar6.glb",
+      "original": 8265044,
+      "optimized": 863548,
+      "cold_bytes": 4151912,
+      "animations": 0
+    },
+    {
+      "name": "jaguar7.glb",
+      "original": 8265716,
+      "optimized": 864216,
+      "cold_bytes": 4152580,
+      "animations": 0
+    },
+    {
+      "name": "macaw1.glb",
+      "original": 8062012,
+      "optimized": 867340,
+      "cold_bytes": 4058946,
+      "animations": 0
+    },
+    {
+      "name": "macaw2.glb",
+      "original": 8235968,
+      "optimized": 868168,
+      "cold_bytes": 4148414,
+      "animations": 0
+    },
+    {
+      "name": "macaw3.glb",
+      "original": 7279492,
+      "optimized": 779548,
+      "cold_bytes": 3772746,
+      "animations": 0
+    },
+    {
+      "name": "macaw4.glb",
+      "original": 8236132,
+      "optimized": 868336,
+      "cold_bytes": 4148582,
+      "animations": 0
+    },
+    {
+      "name": "macaw5.glb",
+      "original": 7279528,
+      "optimized": 779576,
+      "cold_bytes": 3772774,
+      "animations": 0
+    },
+    {
+      "name": "macaw6.glb",
+      "original": 8236076,
+      "optimized": 868272,
+      "cold_bytes": 4148518,
+      "animations": 0
+    }
+  ],
+  "original_bytes": 150354660,
+  "optimized_total_bytes": 20639063,
+  "unique_texture_count": 14,
+  "texture_variants": [
+    {
+      "file": "f7906a988f7bc91032dbbe09.jpg",
+      "original": 664980,
+      "optimized": 209206,
+      "psnr_db": 48.68
+    },
+    {
+      "file": "61fed31d5b8b632ab33ebf09.jpg",
+      "original": 495264,
+      "optimized": 185084,
+      "psnr_db": 48.91
+    },
+    {
+      "file": "33ef08bd166f33fcfbcda3cb.jpg",
+      "original": 1279279,
+      "optimized": 825662,
+      "psnr_db": 46.34
+    },
+    {
+      "file": "e7bf3b19b81500fc2ca713ea.jpg",
+      "original": 568207,
+      "optimized": 189021,
+      "psnr_db": 48.49
+    },
+    {
+      "file": "5252a9db71eea5ee13f056c8.jpg",
+      "original": 507531,
+      "optimized": 220495,
+      "psnr_db": 46.78
+    },
+    {
+      "file": "5235c76dc83c430d088c7f5a.jpg",
+      "original": 609955,
+      "optimized": 172451,
+      "psnr_db": 49.9
+    },
+    {
+      "file": "f0cb5dd196a576a309fa341e.jpg",
+      "original": 867798,
+      "optimized": 287048,
+      "psnr_db": 46.69
+    },
+    {
+      "file": "a55c321c4ad1da1a023e9ab1.jpg",
+      "original": 340799,
+      "optimized": 110846,
+      "psnr_db": 52.06
+    },
+    {
+      "file": "0a98c8a00473a878be6acf4c.jpg",
+      "original": 397135,
+      "optimized": 133085,
+      "psnr_db": 50.51
+    },
+    {
+      "file": "333823053791e706c408c453.jpg",
+      "original": 403162,
+      "optimized": 117816,
+      "psnr_db": 51.53
+    },
+    {
+      "file": "55302b7b0e4421cb63f1e6f2.jpg",
+      "original": 1565576,
+      "optimized": 918359,
+      "psnr_db": 45.14
+    },
+    {
+      "file": "b6e232001f285b89f36c98e2.jpg",
+      "original": 842450,
+      "optimized": 281038,
+      "psnr_db": 46.77
+    },
+    {
+      "file": "eea9fd047f721dbdd19f70b7.jpg",
+      "original": 694667,
+      "optimized": 198408,
+      "psnr_db": 49.11
+    },
+    {
+      "file": "261f354040120aeb9faf62ce.jpg",
+      "original": 808745,
+      "optimized": 272920,
+      "psnr_db": 46.91
+    }
+  ]
+}
